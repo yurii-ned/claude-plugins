@@ -9,6 +9,11 @@
       "name": "paypal-statement-accounting",
       "source": "./plugins/paypal-statement-accounting",
       "description": "Turns PayPal and other payment statements (CSV/PDF) into an accounting-ready Excel workbook with currency sheets, Kontenrahmen mapping, a two-stage VAT review and monthly posting blocks."
+    },
+    {
+      "name": "kreditkarten-bearbeitung",
+      "source": "./plugins/kreditkarten-bearbeitung",
+      "description": "Turns credit card statements (digital PDFs and scans) into a seven-column Excel booking list for review, with a control sheet that reconciles the list against the statement."
     }
   ]
 }
