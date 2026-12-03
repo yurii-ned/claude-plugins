@@ -43,8 +43,10 @@ A plugin installed this way stays on that computer. It is not added to your clau
 
 1. Start a new chat or Cowork task.
 2. Attach the credit card statement. PDF and scans both work.
-3. Optional: give the client's chart of accounts. Claude asks for the four-digit ledger account of the credit card. One account number is enough. If cards have different accounts, it asks for them in one message. You can also leave the card account empty and enter it later in `Mapping`.
+3. Optional: attach the client's chart of accounts or an earlier `Mapping`. Claude does not need them to start.
 4. Ask in plain words, for example: "Bereite diese Kreditkartenabrechnung als Excel auf."
+5. Claude reads the statement first and does not create the Excel yet. It sends one message with a short summary and numbered questions: the four-digit card account (one for all cards or one per card) and a table of recurring merchants with a proposed expense account and VAT code. Answer by number, for example `1. 1082`. You can also choose to fill open fields in Excel later.
+6. After your answer, Claude builds the Excel. A file upload or silence does not count as approval.
 
 To start the skill by hand:
 
