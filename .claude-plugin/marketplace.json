@@ -13,7 +13,7 @@
     {
       "name": "kreditkarten-bearbeitung",
       "source": "./plugins/kreditkarten-bearbeitung",
-      "description": "Turns credit card statements (digital PDFs and scans) into a seven-column Excel booking list for review, with a control sheet that reconciles the list against the statement."
+      "description": "Turns credit card statements (digital PDFs and scans) into a seven-column Excel booking list for review, with a mapping sheet for accounts and VAT and a control sheet that reconciles the list against the statement."
     }
   ]
 }

@@ -5,11 +5,13 @@ A Claude plugin with one skill, `kreditkarten-bearbeitung`. It turns credit card
 ## What it does
 
 - Reads every transaction on the statement. Scanned pages are read with OCR or by eye, and each row is checked against the page image.
-- Builds an `.xlsx` with two sheets:
-  - `Buchungsliste` with exactly these columns: `Datum`, `Sollkonto`, `Buchungstext`, `MWST`, `Habenkonto`, `Betrag`, `Währung`.
-  - `Kontrolle` with the reconciliation against the statement and a list of open points.
-- Proposes a debit account (`Sollkonto`) from the client's chart of accounts. If there is no reliable account, the cell stays empty.
-- Leaves `MWST` empty for you to fill in.
+- Builds an `.xlsx` with three sheets:
+  - `Buchungsliste` with exactly these columns: `Datum`, `Sollkonto`, `Habenkonto`, `Beschreibung`, `MWST`, `Betrag`, `Währung`. The amount is shown without sign.
+  - `Mapping` with the card account, the expense accounts and the VAT codes. You edit them here and the formulas in `Buchungsliste` follow.
+  - `Kontrolle` with the reconciliation against the signed source amounts and a list of open points.
+- Puts the card account on the credit side and the expense account on the debit side. A refund turns this around. The sign of the source amount stays in `Kontrolle`.
+- Proposes an expense account from the client's chart of accounts. If there is no reliable account, the cell stays empty.
+- Leaves unconfirmed `MWST` codes empty for you to fill in.
 - Compares row count and totals with the original, per card and per statement, where the statement shows totals.
 - Writes the short summary in German, unless you ask for another language.
 
@@ -41,7 +43,7 @@ A plugin installed this way stays on that computer. It is not added to your clau
 
 1. Start a new chat or Cowork task.
 2. Attach the credit card statement. PDF and scans both work.
-3. Optional: give the client's chart of accounts and the ledger account of the card (`Habenkonto`). Without them, Claude still extracts everything and leaves the accounts empty. It asks once, in one message, if it needs them.
+3. Optional: give the client's chart of accounts. Claude asks for the four-digit ledger account of the credit card. One account number is enough. If cards have different accounts, it asks for them in one message. You can also leave the card account empty and enter it later in `Mapping`.
 4. Ask in plain words, for example: "Bereite diese Kreditkartenabrechnung als Excel auf."
 
 To start the skill by hand:
@@ -51,8 +53,8 @@ To start the skill by hand:
 
 ### Review the list
 
-- Check every proposed `Sollkonto`. A reconciled total is not an approval of the accounts.
-- Fill in `MWST` where needed.
+- Check every proposed expense account. A reconciled total is not an approval of the accounts.
+- Open `Mapping`. Enter the card account in `B2`, and fix expense accounts and VAT codes per group. Fill in `MWST` where needed.
 - Read `Kontrolle`. It shows the source dates, foreign-currency pairs, payments to the card and any difference to the statement.
 
 If you come back to an edited list, attach it again. Claude keeps your manual values.
@@ -60,7 +62,7 @@ If you come back to an edited list, attach it again. Claude keeps your manual va
 ## What's included
 
 - `skills/kreditkarten-bearbeitung/SKILL.md`: the workflow and the rules Claude follows.
-- `references/aufbereitung.md`: how to read the statement, which rows to skip, dates, amounts, accounts, checks, and the JSON format for the export.
+- `references/aufbereitung.md`: how to read the statement, which rows to skip, dates, amounts, accounts, the `Mapping` sheet, checks, and the JSON format for the export.
 - `scripts/export_xlsx.py`: builds and checks the Excel file.
 
 ## Requirements

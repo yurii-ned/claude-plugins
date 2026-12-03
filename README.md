@@ -7,7 +7,7 @@ Claude plugins by Yurii Nedashkivskyi.
 | Plugin | What it does |
 | --- | --- |
 | [paypal-statement-accounting](plugins/paypal-statement-accounting) | PayPal and payment statements to an accounting-ready Excel workbook |
-| [kreditkarten-bearbeitung](plugins/kreditkarten-bearbeitung) | Credit card statements to an Excel booking list with a reconciliation sheet |
+| [kreditkarten-bearbeitung](plugins/kreditkarten-bearbeitung) | Credit card statements to an Excel booking list with a mapping and reconciliation sheet |
 
 Each plugin has its own README with details on how to use it.
 
